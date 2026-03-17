@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAKAR - Pelayanan Aktif Kuliah Akademik Ringkas</title>
+  <link rel="icon" type="image/png" href="pakar_favicon_logo_1773719448354.png">
+  
+  <!-- Tailwind CSS (Precompiled Static CSS untuk kecepatan load) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  
+  <!-- React & ReactDOM (Production Minified) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Babel (Standalone untuk menerjemahkan JSX di browser) -->
+  <!-- Hanya direkomendasikan untuk prototyping/development tanpa build tools -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Lucide icons for UI -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Styling Dasar Skeleton via CSS agar memuat seketika sebelum React dipanggil */
+    .initial-loader {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 32px;
+      height: 100vh;
+      background-color: #f8fafc; /* slate-50 */
+    }
+    
+    .skel-header {
+      height: 64px;
+      background-color: #e2e8f0; /* slate-200 */
+      border-radius: 8px;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .skel-card {
+      height: 200px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+      padding: 24px;
+    }
+
+    .skel-line {
+      height: 20px;
+      background-color: #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .skel-line.short { width: 40%; }
+    .skel-line.medium { width: 70%; }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .5; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen">
+
+  <div id="root">
+    <!-- Tampilan awal super cepat menggunakan pure HTML sebelum React me-render -->
+    <div class="initial-loader">
+        <div class="skel-header w-full max-w-7xl mx-auto"></div>
+        <div class="skel-card w-full max-w-7xl mx-auto mt-6">
+            <div class="skel-line medium"></div>
+            <div class="skel-line short"></div>
+            <div class="skel-line"></div>
+            <div class="skel-line"></div>
+            <div class="skel-line medium"></div>
+        </div>
+    </div>
+  </div>
+
+  <!-- Aplikasi React -->
+  <script type="text/babel" src="app.js"></script>
+  
+  <!-- Inisialisasi Icons (Opsional) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if(window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
